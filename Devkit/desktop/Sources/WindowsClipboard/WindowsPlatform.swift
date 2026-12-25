@@ -29,10 +29,12 @@ public final class WindowsPlatform: PlatformServicing {
     public let memoryPressure: PlatformMemoryPressure
     public let application: PlatformApplication
     public let sounds: PlatformSounds
+    public let audio: PlatformAudio
     public let speech: PlatformSpeech
     public let processUsage: PlatformProcessUsage
     public let accessibility: PlatformAccessibility
     public let secrets: PlatformSecrets
+    public let codeSigning: PlatformCodeSigning
     public let cursor: PlatformCursor
     public var haptics: PlatformHaptics { base.haptics }
     public var glass: PlatformGlassFactory { base.glass }
@@ -140,6 +142,8 @@ public final class WindowsPlatform: PlatformServicing {
         processUsage = WindowsProcessUsage(times: HostProcessUsage.times, privateBytes: HostProcessUsage.privateBytes)
         let feedback = WindowsFeedback(cursorHost: HostSounds(), soundHost: HostSounds())
         sounds = feedback
+        audio = WindowsAudio()
+        codeSigning = WindowsCodeSigning()
         speech = WindowsSpeech(host: HostSpeech(), onMain: Self.onMain)
         userVerification = WindowsUserVerification(host: HostHello(window: { [weak appHost] in appHost?.activeWindowHandle ?? 0 }), onMain: Self.onMain)
         passkeys = WindowsPasskeys(host: HostPasskeys(window: { [weak appHost] in appHost?.activeWindowHandle ?? 0 }), onMain: Self.onMain)
@@ -158,6 +162,8 @@ public final class WindowsPlatform: PlatformServicing {
         capturePermissions = base.capturePermissions
         location = base.location
         sounds = base.sounds
+        audio = base.audio
+        codeSigning = base.codeSigning
         speech = base.speech
         userVerification = base.userVerification
         processUsage = base.processUsage
